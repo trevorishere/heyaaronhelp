@@ -5,7 +5,7 @@ const links = [
   { to: '/services', label: 'Services' },
   { to: '/about', label: 'About' },
   { to: '/press', label: 'Press' },
-  { to: '/projects', label: 'Projects' },
+  // { to: '/projects', label: 'Projects' }, // hidden until projects are updated
   { to: '/contact', label: 'Contact' },
 ];
 

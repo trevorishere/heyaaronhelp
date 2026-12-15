@@ -4,7 +4,7 @@ import { Link, useLocation } from 'react-router';
 const links = [
   { to: '/services', label: 'Services' },
   { to: '/about', label: 'About' },
-  { to: '/projects', label: 'Projects' },
+  // { to: '/projects', label: 'Projects' }, // hidden until projects are updated
   { to: '/press', label: 'Press' },
 ];
 
@@ -12,7 +12,7 @@ const mobileLinks = [
   { to: '/', label: 'Home' },
   { to: '/services', label: 'Services' },
   { to: '/about', label: 'About' },
-  { to: '/projects', label: 'Projects' },
+  // { to: '/projects', label: 'Projects' }, // hidden until projects are updated
   { to: '/contact', label: 'Contact' },
   { to: '/press', label: 'Press' },
   { to: '/contact', label: 'Get Started' },

@@ -5,7 +5,7 @@ import Contact from './pages/Contact';
 import Home from './pages/Home';
 import NotFound from './pages/NotFound';
 import Press from './pages/Press';
-import Projects from './pages/Projects';
+// import Projects from './pages/Projects'; // hidden until projects are updated
 
 export default function App() {
   return (
@@ -13,7 +13,7 @@ export default function App() {
       <Route index element={<Home />} />
       <Route path="services" element={<Services />} />
       <Route path="about" element={<About />} />
-      <Route path="projects" element={<Projects />} />
+      {/* <Route path="projects" element={<Projects />} /> hidden until projects are updated */}
       <Route path="press" element={<Press />} />
       <Route path="contact" element={<Contact />} />
       <Route path="*" element={<NotFound />} />
