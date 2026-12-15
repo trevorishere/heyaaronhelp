@@ -283,7 +283,7 @@ export default function Services() {
               <p key={i}>{p}</p>
             ))}
             <blockquote className="my-2 border-l-4 border-navy pl-5 font-serif text-2xl leading-[1.35] text-balance text-navy tablet:my-4 tablet:pl-7 tablet:text-[30px] desktop:text-[34px]">
-              I think growth starts when we stop taking ourselves so seriously.
+              This isn’t “And how does that make you feel?” over and over. It’s also not a five-point proprietary SYSTEM in three easy steps for $12,000.
             </blockquote>
             <div id="philosophy-more" className={philosophyOpen ? prose : 'hidden'}>
               {philosophy.slice(2).map((p, i) => (

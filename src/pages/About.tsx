@@ -1,20 +1,52 @@
-import type { CSSProperties } from 'react';
+import { Fragment } from 'react';
 import ButtonLink from '../components/ButtonLink';
 import Layout from '../components/Layout';
 import { display, prose } from '../styles';
 
-const facts = [
-  { label: 'Coaching since', value: '2010' },
-  { label: 'Clients', value: '1,000+' },
-  { label: 'Certifications', value: '10+' },
+type Snap = { src: string; alt: string; w: number; h: number };
+
+// Casual photos, scattered down the page as tilted snapshots.
+const snapshots: Snap[][] = [
+  [
+    { src: '/images/about-golf-coast.jpg', alt: 'Aaron on a golf course by the ocean', w: 1000, h: 1000 },
+    { src: '/images/about-jiu-jitsu-class.jpg', alt: 'Aaron with his jiu-jitsu class', w: 1000, h: 562 },
+    { src: '/images/about-tie-dye.jpg', alt: 'Aaron with his wife', w: 750, h: 1000 },
+  ],
+  [
+    { src: '/images/about-family-illusions.jpg', alt: 'Aaron and his family at the Museum of Illusions', w: 800, h: 1000 },
+    { src: '/images/about-golf-friends.jpg', alt: 'Aaron golfing with friends', w: 1000, h: 750 },
+    { src: '/images/about-belt-promotion.jpg', alt: 'Aaron at a kids’ jiu-jitsu belt promotion', w: 1000, h: 750 },
+  ],
+  [
+    { src: '/images/about-sons-ocean.jpg', alt: 'Aaron and his sons by the ocean', w: 1000, h: 750 },
+    { src: '/images/about-officiating.jpg', alt: 'Aaron officiating a wedding', w: 1000, h: 667 },
+    { src: '/images/about-jiu-jitsu-medal.jpg', alt: 'Aaron and his son with a jiu-jitsu medal', w: 750, h: 1000 },
+  ],
 ];
 
-// Same logo files and proportions as the Featured in row on Home.
-const featured = [
-  { name: 'NPR', src: '/images/press-logo-npr.svg', w: 105, h: 36, opacity: 'opacity-55' },
-  { name: 'Newsweek', src: '/images/press-logo-newsweek.png', w: 187, h: 30, opacity: 'opacity-50' },
-  { name: 'HuffPost', src: '/images/press-logo-huffpost.svg', w: 206, h: 24, opacity: 'opacity-50' },
-];
+const tilts = ['-rotate-3', 'rotate-2 tablet:translate-y-6', '-rotate-1 tablet:-translate-y-2'];
+
+function Snapshots({ photos }: { photos: Snap[] }) {
+  return (
+    <div className="my-2 grid grid-cols-2 items-center gap-x-3 gap-y-5 tablet:my-6 tablet:flex tablet:justify-center desktop:-mx-36">
+      {photos.map((p, i) => (
+        <figure
+          key={p.src}
+          className={`relative rounded-md bg-white p-1.5 shadow-[0_10px_30px_-8px_rgba(18,60,88,0.35)] transition-transform duration-300 hover:z-10 hover:scale-[1.04] hover:rotate-0 tablet:-mx-2 tablet:w-[36%] tablet:p-2 ${tilts[i % tilts.length]} ${i === 2 ? 'col-span-2 mx-auto w-2/3' : ''}`}
+        >
+          <img
+            src={p.src}
+            alt={p.alt}
+            width={p.w}
+            height={p.h}
+            loading="lazy"
+            className="block h-auto w-full rounded-[3px]"
+          />
+        </figure>
+      ))}
+    </div>
+  );
+}
 
 const sections = [
   {
@@ -31,7 +63,7 @@ const sections = [
       'What’s important to know is that I both hate and love personal development. Too much of it is “leadership” and “business” coaches selling other coaches on how to become “leadership” and “business” coaches and sell “leadership” and “business” coaching to other coaches who have just gotten out of coaching school. Or scam artists implying they’ll solve all your problems in a 6-month, $12k “container.”',
       'But personal development and therapy and workshops and healing stuff are also amazing. It’s just tough that the best stuff for growing and healing is buried under woo-woo magick, dense academia, and self-responsibility bro culture. However, I can hang with woo, I love school, and I do jiu-jitsu like a lot of those bros. So what I do is somehow all of that (well, not the scam stuff) and none of it. Questioning why therapy and personal growth are the way they are — and wanting them to be fun and enjoyable — guides a lot of my practice and creations. I’m very curious about the future of healing and personal development, and fascinated by the intersection of entertainment, art, technology, and psychological practices.',
       'I love people. I love relationships. I love trying to figure out what’s most real. And I’m obsessed with the questions of what it means to be yourself and what it means to have a successful relationship, and the practice of trying to actually live them. Like a lot of existential questions, these seem self-evident, but in my opinion, they’re really not. This obsessive, delightful search guides most of my life.',
-      'Outside of all this personal growth stuff, I’m 40 years old. I live in the Bay Area, CA. I’ve been very happily married for 12 years, although it got kinda hairy there after two kids. Those two kids are now 8 (Levon) and 10 (August), and I have a dog named Luna. I love reading, writing, golf (I was lucky enough to play low-level college golf), and jiu-jitsu. In fact, I coach the local elementary school jiu-jitsu classes through a nonprofit I created. I’m learning to be a personal trainer to mix the physical into my work. And although I’m a coach, I’m kind of actually a wannabe artist, and I love making stuff.',
+      'Outside of all this personal growth stuff, I’m 40 years old. I live in the Bay Area, CA. I’ve been very happily married for 12 years, although it got kinda hairy there after two kids. Those two kids are now 8 (Levon) and 10 (August), and I have a dog named Luna. I love reading, writing, golf (I was lucky enough to play low-level college golf), and jiu-jitsu. In fact, I coach the local elementary school jiu-jitsu classes through a nonprofit I created. One of my favorite things in the world is officiating weddings, and I’ve been lucky enough to do 10. I’m also learning to be a personal trainer to mix the physical into my work. And although I’m a coach, I’m kind of actually a wannabe artist, and I love making stuff.',
     ],
   },
 ];
@@ -54,59 +86,16 @@ export default function About() {
               <div key={s.heading} className="flex flex-col gap-3 tablet:gap-4">
                 <h2 className="font-serif text-2xl leading-[1.25] text-ink-dark tablet:text-[28px]">{s.heading}</h2>
                 <div className={prose}>
-                  {s.paragraphs.map((p, pi) =>
-                    si === 1 && pi === s.paragraphs.length - 1 ? (
-                      // Second photo sits beside the last, most personal paragraph.
-                      <div key={p.slice(0, 24)} className="flow-root">
-                        <img
-                          src="/images/about-aaron.png"
-                          alt="Aaron Steinberg"
-                          width={600}
-                          height={600}
-                          loading="lazy"
-                          className="mx-auto mb-5 block w-[220px] rounded-3xl tablet:float-right tablet:mt-1.5 tablet:mb-3 tablet:ml-8 tablet:w-[240px]"
-                        />
-                        <p>{p}</p>
-                      </div>
-                    ) : (
-                      <p key={p.slice(0, 24)}>{p}</p>
-                    ),
-                  )}
+                  {s.paragraphs.map((p, pi) => (
+                    <Fragment key={p.slice(0, 24)}>
+                      <p>{p}</p>
+                      {/* About me: snapshots after the second paragraph and at the end */}
+                      {si === 1 && pi === 1 && <Snapshots photos={snapshots[1]} />}
+                      {si === 1 && pi === s.paragraphs.length - 1 && <Snapshots photos={snapshots[2]} />}
+                    </Fragment>
+                  ))}
+                  {si === 0 && <Snapshots photos={snapshots[0]} />}
                 </div>
-                {si === 0 && (
-                  <div className="mt-4 flex flex-col gap-8 tablet:mt-6 tablet:gap-10">
-                    <ul className="grid grid-cols-3 gap-3 tablet:gap-4">
-                      {facts.map((f) => (
-                        <li
-                          key={f.label}
-                          className="flex flex-col items-center rounded-2xl bg-ice-100 px-2 py-5 text-center tablet:py-7"
-                        >
-                          <span className="flex flex-1 items-end text-[11px] leading-[1.3] tracking-[0.08em] text-ink-muted uppercase tablet:text-xs">
-                            {f.label}
-                          </span>
-                          <span className="mt-2 font-serif text-[30px] leading-none text-navy tablet:text-[40px]">
-                            {f.value}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
-                    <div className="flex flex-col items-center gap-4">
-                      <p className="font-serif text-sm leading-[1.4] text-black tablet:text-base">Featured in</p>
-                      <ul className="flex items-center justify-center gap-6 mix-blend-multiply tablet:gap-12">
-                        {featured.map((l) => (
-                          <li key={l.name} className={l.opacity}>
-                            <img
-                              src={l.src}
-                              alt={l.name}
-                              className="h-[calc(var(--h)*0.45px)] w-[calc(var(--w)*0.45px)] tablet:h-[calc(var(--h)*0.6px)] tablet:w-[calc(var(--w)*0.6px)]"
-                              style={{ '--w': l.w, '--h': l.h } as CSSProperties}
-                            />
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </div>
-                )}
               </div>
             ))}
           </div>
