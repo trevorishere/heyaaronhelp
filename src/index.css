@@ -1,9 +1,24 @@
 @import 'tailwindcss';
 
+/*!
+ * @license
+ * MyFonts Webfont Build ID 3867246, 2020-12-16T11:57:38-0500
+ *
+ * The fonts listed in this notice are subject to the End User License
+ * Agreement(s) entered into by the website owner. All other parties are
+ * explicitly restricted from using the Licensed Webfonts(s).
+ *
+ * You may obtain a valid license at the URLs below.
+ *
+ * Webfont: Recoleta Regular by Latinotype
+ * URL: https://www.myfonts.com/collections/latinotype-foundry
+ *
+ * © 2026 MyFonts Inc.
+ */
+
 /*
- * Headings use Recoleta (commercial). Drop licensed webfont files into
- * /public/fonts and they'll be picked up here; until then Fraunces (soft)
- * is used as the closest free fallback.
+ * Headings use Recoleta Regular (web license from MyFonts), served from
+ * /public/fonts. Fraunces (soft) is the fallback if it fails to load.
  */
 @font-face {
   font-family: 'Recoleta';
