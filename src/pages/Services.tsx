@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import ButtonLink from '../components/ButtonLink';
 import Layout from '../components/Layout';
 import { asyncQuote, sessionsQuote, type Testimonial } from '../data/testimonials';
@@ -119,6 +120,7 @@ const wrapButton =
 const lift = 'shadow-[0_12px_28px_-16px_rgba(18,60,88,0.45)]';
 
 export default function Services() {
+  const [philosophyOpen, setPhilosophyOpen] = useState(false);
   return (
     <Layout title="Services — Hey Aaron Help">
       {/* Title and what coaching is */}
@@ -277,10 +279,34 @@ export default function Services() {
         <div className="site-container max-w-[700px]">
           <h2 className={`${display()} text-center`}>My Practice Philosophy</h2>
           <div className={`mt-5 tablet:mt-6 ${prose}`}>
-            {philosophy.map((p, i) => (
+            {philosophy.slice(0, 2).map((p, i) => (
               <p key={i}>{p}</p>
             ))}
+            <blockquote className="my-2 border-l-4 border-navy pl-5 font-serif text-2xl leading-[1.35] text-balance text-navy tablet:my-4 tablet:pl-7 tablet:text-[30px] desktop:text-[34px]">
+              I think growth starts when we stop taking ourselves so seriously.
+            </blockquote>
+            <div id="philosophy-more" className={philosophyOpen ? prose : 'hidden'}>
+              {philosophy.slice(2).map((p, i) => (
+                <p key={i}>{p}</p>
+              ))}
+            </div>
           </div>
+          {!philosophyOpen && (
+            <div className="mt-8 flex justify-center tablet:mt-10">
+              <button
+                type="button"
+                aria-expanded={false}
+                aria-controls="philosophy-more"
+                onClick={() => setPhilosophyOpen(true)}
+                className="inline-flex h-12 cursor-pointer items-center gap-2 rounded-full border border-navy px-7 font-fraunces text-sm leading-none text-navy transition-colors hover:bg-navy hover:text-white tablet:h-14 tablet:px-9 tablet:text-base"
+              >
+                Keep reading
+                <svg aria-hidden="true" viewBox="0 0 24 24" className="size-4 tablet:size-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </button>
+            </div>
+          )}
         </div>
       </section>
     </Layout>

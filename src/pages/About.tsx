@@ -1,6 +1,20 @@
+import type { CSSProperties } from 'react';
 import ButtonLink from '../components/ButtonLink';
 import Layout from '../components/Layout';
 import { display, prose } from '../styles';
+
+const facts = [
+  { label: 'Coaching since', value: '2010' },
+  { label: 'Clients', value: '1,000+' },
+  { label: 'Certifications', value: '10+' },
+];
+
+// Same logo files and proportions as the Featured in row on Home.
+const featured = [
+  { name: 'NPR', src: '/images/press-logo-npr.svg', w: 105, h: 36, opacity: 'opacity-55' },
+  { name: 'Newsweek', src: '/images/press-logo-newsweek.png', w: 187, h: 30, opacity: 'opacity-50' },
+  { name: 'HuffPost', src: '/images/press-logo-huffpost.svg', w: 206, h: 24, opacity: 'opacity-50' },
+];
 
 const sections = [
   {
@@ -28,22 +42,71 @@ export default function About() {
       <section className="pt-10 pb-20 tablet:pt-16 tablet:pb-28 desktop:pt-24 desktop:pb-40">
         <div className="site-container flex max-w-[700px] flex-col items-center gap-10 tablet:gap-12 desktop:gap-16">
           <img
-            src="/images/about-aaron.png"
-            alt="Aaron Steinberg"
+            src="/images/about-aaron-poker-chip.jpg"
+            alt="Aaron Steinberg holding a poker chip"
             width={180}
             height={180}
             className="mt-3 size-[140px] rounded-full object-cover object-bottom tablet:size-40 desktop:size-[180px]"
           />
           <div className="flex flex-col gap-8 tablet:gap-10">
             <h1 className={`${display()} text-center`}>About Me</h1>
-            {sections.map((s) => (
+            {sections.map((s, si) => (
               <div key={s.heading} className="flex flex-col gap-3 tablet:gap-4">
                 <h2 className="font-serif text-2xl leading-[1.25] text-ink-dark tablet:text-[28px]">{s.heading}</h2>
                 <div className={prose}>
-                  {s.paragraphs.map((p) => (
-                    <p key={p.slice(0, 24)}>{p}</p>
-                  ))}
+                  {s.paragraphs.map((p, pi) =>
+                    si === 1 && pi === s.paragraphs.length - 1 ? (
+                      // Second photo sits beside the last, most personal paragraph.
+                      <div key={p.slice(0, 24)} className="flow-root">
+                        <img
+                          src="/images/about-aaron.png"
+                          alt="Aaron Steinberg"
+                          width={600}
+                          height={600}
+                          loading="lazy"
+                          className="mx-auto mb-5 block w-[220px] rounded-3xl tablet:float-right tablet:mt-1.5 tablet:mb-3 tablet:ml-8 tablet:w-[240px]"
+                        />
+                        <p>{p}</p>
+                      </div>
+                    ) : (
+                      <p key={p.slice(0, 24)}>{p}</p>
+                    ),
+                  )}
                 </div>
+                {si === 0 && (
+                  <div className="mt-4 flex flex-col gap-8 tablet:mt-6 tablet:gap-10">
+                    <ul className="grid grid-cols-3 gap-3 tablet:gap-4">
+                      {facts.map((f) => (
+                        <li
+                          key={f.label}
+                          className="flex flex-col items-center rounded-2xl bg-ice-100 px-2 py-5 text-center tablet:py-7"
+                        >
+                          <span className="flex flex-1 items-end text-[11px] leading-[1.3] tracking-[0.08em] text-ink-muted uppercase tablet:text-xs">
+                            {f.label}
+                          </span>
+                          <span className="mt-2 font-serif text-[30px] leading-none text-navy tablet:text-[40px]">
+                            {f.value}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                    <div className="flex flex-col items-center gap-4">
+                      <p className="font-serif text-sm leading-[1.4] text-black tablet:text-base">Featured in</p>
+                      <ul className="flex items-center justify-center gap-6 mix-blend-multiply tablet:gap-12">
+                        {featured.map((l) => (
+                          <li key={l.name} className={l.opacity}>
+                            <img
+                              src={l.src}
+                              alt={l.name}
+                              className="h-[calc(var(--h)*0.45px)] w-[calc(var(--w)*0.45px)] tablet:h-[calc(var(--h)*0.6px)] tablet:w-[calc(var(--w)*0.6px)]"
+                              style={{ '--w': l.w, '--h': l.h } as CSSProperties}
+                            />
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                )}
               </div>
             ))}
           </div>

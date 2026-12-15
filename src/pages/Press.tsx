@@ -11,6 +11,22 @@ const press: {
   href: string;
 }[] = [
   {
+    type: 'Podcast',
+    title: 'Caring for a newborn is a team sport. Here’s how to share the load',
+    src: '/images/press-npr-share-the-load.jpg',
+    href: 'https://www.npr.org/2024/08/13/g-s1-14652/got-a-new-baby-how-to-fairly-split-chores-and-child-care-and-avoid-resentment',
+    alt: 'NPR',
+    crop: { w: 100, h: 100, x: 0, y: 0 },
+  },
+  {
+    type: 'Podcast',
+    title: 'How to babyproof your relationship',
+    src: '/images/press-npr-babyproof.jpg',
+    href: 'https://www.npr.org/transcripts/1196979871',
+    alt: 'NPR',
+    crop: { w: 100, h: 100, x: 0, y: 0 },
+  },
+  {
     type: 'Article',
     title: '4 Fights Couples Always Have On Vacation (And How To Avoid Them)',
     src: '/images/press-huffpost-vacation.jpg',
@@ -25,22 +41,6 @@ const press: {
     href: 'https://open.spotify.com/episode/3fCdltitkle9sYO8gXWSOY',
     alt: 'NPR',
     crop: { w: 113.56, h: 100, x: -2.29, y: 0 },
-  },
-  {
-    type: 'Podcast',
-    title: 'How to babyproof your relationship',
-    src: '/images/press-npr-babyproof.jpg',
-    href: 'https://www.npr.org/transcripts/1196979871',
-    alt: 'NPR',
-    crop: { w: 100, h: 100, x: 0, y: 0 },
-  },
-  {
-    type: 'Article',
-    title: 'Caring for a newborn is a team sport. Here’s how to share the load',
-    src: '/images/press-npr-share-the-load.jpg',
-    href: 'https://www.npr.org/2024/08/13/g-s1-14652/got-a-new-baby-how-to-fairly-split-chores-and-child-care-and-avoid-resentment',
-    alt: 'NPR',
-    crop: { w: 100, h: 100, x: 0, y: 0 },
   },
   {
     type: 'Article',
