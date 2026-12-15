@@ -114,6 +114,9 @@ const philosophy: React.ReactNode[] = [
 
 // Same lift as the message bubbles on Home.
 /** Navy pill like the other buttons, but allowed to wrap for long labels. */
+// Framework PDF and podcast buttons: off until those exist.
+const showResourceButtons = false;
+
 const wrapButton =
   'inline-flex min-h-12 max-w-full cursor-default items-center justify-center rounded-full bg-navy px-7 py-3.5 text-center font-fraunces text-sm leading-[1.3] text-balance text-white tablet:min-h-14 tablet:px-9 tablet:text-base desktop:min-h-16 desktop:px-10 desktop:text-xl';
 
@@ -150,13 +153,15 @@ export default function Services() {
                 therapist. I use a model that I’ve created and refined over the 16 years that I’ve been in this field.
               </p>
             </div>
-            {/* Placeholders until the framework handout and podcast links exist. */}
-            <div className="mt-8 flex flex-col items-center gap-4 tablet:mt-10">
-              <span className={wrapButton}>Download a PDF of My Framework for Free</span>
-              <span className={wrapButton}>
-                Listen to My Podcast on How to Be a Client and Get the Most out of Coaching or Therapy Sessions
-              </span>
-            </div>
+            {/* Hidden until the framework handout and podcast exist (set showResourceButtons to true). */}
+            {showResourceButtons && (
+              <div className="mt-8 flex flex-col items-center gap-4 tablet:mt-10">
+                <span className={wrapButton}>Download a PDF of My Framework for Free</span>
+                <span className={wrapButton}>
+                  Listen to My Podcast on How to Be a Client and Get the Most out of Coaching or Therapy Sessions
+                </span>
+              </div>
+            )}
           </div>
         </div>
       </section>
