@@ -2,12 +2,24 @@ import ButtonLink from '../components/ButtonLink';
 import Layout from '../components/Layout';
 import { display, prose } from '../styles';
 
-const bio = [
-  'After majoring in math and a stint as a professional poker player, I had a quarter-life crisis and realized that what I truly love is talking to people about what’s really going on with them. For my friends and family, I was always the person they went to for support and advice, and I relished being able to listen, help them open up, and successfully navigate their issues.',
-  'It became clear that I wanted a career in the helping professions, so I enrolled in life coaching school and eventually completed a PCC coaching certification from the ICF and a master’s in psychology, along with certificates in leadership, complex and developmental therapy practice, ACT, CBT, and five other coaching and therapeutic models. Since 2010, I have supported thousands of people—one-on-one, in group classes and workshops, and in mindfulness and personal development retreats—to help them foster fulfilling and meaningful careers, relationships, and lives, and learn emotional resilience, interpersonal, and leadership skills. I’ve worked with a wide range of clients, including authors, actors, professional gamers, athletes and investors, educators and physicians, small business owners, other professional coaches, executives, and entire teams and businesses.',
-  'I’ve been a featured expert for NPR, Newsweek, Today, HuffPost, and Yahoo!, and for an untitled, in-production documentary about how parenthood affects one’s sense of self and identity, set to be released in 2026.',
-  'And I practice what I preach! While I have a lot of education and experience and have cultivated expertise in growth and change, I don’t view myself as “having it all together.” I am dedicated to my own “self work,” with daily journaling and mindfulness practices, coaching and therapy, group workshops, and regular continuing education.',
-  'I’m a husband and father of two young boys (aged 8 and 6) and a puppy. I’m also a blue belt in Brazilian Jiu Jitsu and love to play golf, travel, do house projects, officiate weddings, and read and write.',
+const sections = [
+  {
+    heading: 'The bottom line',
+    paragraphs: [
+      'After getting a bachelor’s in math and a brief failed stint as a professional poker player, I realized I needed to figure out what I actually liked to do. It turned out to be talking to people about what’s really going on with them.',
+      'So in 2010 I got a life coaching certification from the Coaches Training Institute. Then I got a master’s in psychology from John F. Kennedy University. Since then I’ve earned more than ten coaching and post-grad therapy certifications, including a PCC credential from the ICF, NARM complex and developmental trauma therapy, ACT, CBT, couples training through Relational Life Therapy, the Couples Institute, and the Gottman Institute (although I honestly don’t think the Gottmans’ training is very good), and psychedelic guide training through the Congregation for Sacred Practices.',
+      'Through one-on-one and one-on-two work, workshops, and corporate work, I’ve had over 1,000 clients and many thousands of hours of sessions under my belt. I’ve also been featured in some fun places like NPR, Newsweek, and HuffPost, and I’ve been on an assortment of podcasts, if you’re into that sort of thing.',
+    ],
+  },
+  {
+    heading: 'More about me',
+    paragraphs: [
+      'What’s important to know is that I both hate and love personal development. Too much of it is “leadership” and “business” coaches selling other coaches on how to become “leadership” and “business” coaches and sell “leadership” and “business” coaching to other coaches who have just gotten out of coaching school. Or scam artists implying they’ll solve all your problems in a 6-month, $12k “container.”',
+      'But personal development and therapy and workshops and healing stuff are also amazing. It’s just tough that the best stuff for growing and healing is buried under woo-woo magick, dense academia, and self-responsibility bro culture. However, I can hang with woo, I love school, and I do jiu-jitsu like a lot of those bros. So what I do is somehow all of that (well, not the scam stuff) and none of it. Questioning why therapy and personal growth are the way they are — and wanting them to be fun and enjoyable — guides a lot of my practice and creations. I’m very curious about the future of healing and personal development, and fascinated by the intersection of entertainment, art, technology, and psychological practices.',
+      'I love people. I love relationships. I love trying to figure out what’s most real. And I’m obsessed with the questions of what it means to be yourself and what it means to have a successful relationship, and the practice of trying to actually live them. Like a lot of existential questions, these seem self-evident, but in my opinion, they’re really not. This obsessive, delightful search guides most of my life.',
+      'Outside of all this personal growth stuff, I’m 40 years old. I live in the Bay Area, CA. I’ve been very happily married for 12 years, although it got kinda hairy there after two kids. Those two kids are now 8 (Levon) and 10 (August), and I have a dog named Luna. I love reading, writing, golf (I was lucky enough to play low-level college golf), and jiu-jitsu. In fact, I coach the local elementary school jiu-jitsu classes through a nonprofit I created. I’m learning to be a personal trainer to mix the physical into my work. And although I’m a coach, I’m kind of actually a wannabe artist, and I love making stuff.',
+    ],
+  },
 ];
 
 export default function About() {
@@ -22,15 +34,20 @@ export default function About() {
             height={180}
             className="mt-3 size-[140px] rounded-full object-cover object-bottom tablet:size-40 desktop:size-[180px]"
           />
-          <div className="flex flex-col gap-4 tablet:gap-6">
+          <div className="flex flex-col gap-8 tablet:gap-10">
             <h1 className={`${display()} text-center`}>About Me</h1>
-            <div className={prose}>
-              {bio.map((p) => (
-                <p key={p.slice(0, 24)}>{p}</p>
-              ))}
-            </div>
+            {sections.map((s) => (
+              <div key={s.heading} className="flex flex-col gap-3 tablet:gap-4">
+                <h2 className="font-serif text-2xl leading-[1.25] text-ink-dark tablet:text-[28px]">{s.heading}</h2>
+                <div className={prose}>
+                  {s.paragraphs.map((p) => (
+                    <p key={p.slice(0, 24)}>{p}</p>
+                  ))}
+                </div>
+              </div>
+            ))}
           </div>
-          <ButtonLink to="/contact">Get Started</ButtonLink>
+          <ButtonLink to="/contact">Book an Intro Call</ButtonLink>
         </div>
       </section>
     </Layout>
