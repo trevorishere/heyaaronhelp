@@ -221,8 +221,8 @@ export default function Home() {
             </p>
             <p>
               I’m trying to engage deeply and honestly with what we’re doing here and how to make the most out of life.
-              So, hey, if you want someone in your corner who’s done this a lot to help figure out your version, that’s what I’m here
-              for.
+              So, hey, if you want someone in your corner who’s been at this a long time while you figure out what that
+              looks like for you, that’s what I’m here for.
             </p>
             <div className="mt-2 flex justify-center tablet:justify-start">
               <ButtonLink to="/about">About Me</ButtonLink>
