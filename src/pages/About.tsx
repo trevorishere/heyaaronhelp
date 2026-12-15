@@ -8,7 +8,7 @@ type Snap = { src: string; alt: string; w: number; h: number };
 // Casual photos, scattered down the page as tilted snapshots.
 const snapshots: Snap[][] = [
   [
-    { src: '/images/about-golf-coast.jpg', alt: 'Aaron on a golf course by the ocean', w: 1000, h: 1000 },
+    { src: '/images/about-golf-swing.jpg', alt: 'Aaron mid-swing on a golf course', w: 1000, h: 750 },
     { src: '/images/about-jiu-jitsu-class.jpg', alt: 'Aaron with his jiu-jitsu class', w: 1000, h: 562 },
     { src: '/images/about-tie-dye.jpg', alt: 'Aaron with his wife', w: 750, h: 1000 },
   ],
